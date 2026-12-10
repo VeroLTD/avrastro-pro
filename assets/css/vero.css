@@ -622,6 +622,31 @@ main:focus { outline: none; }
 .vc-checklist li { margin: 0; padding-left: 26px; position: relative; }
 .vc-checklist li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 12px; height: 7px; border-left: 2px solid var(--gold-ink); border-bottom: 2px solid var(--gold-ink); transform: rotate(-45deg); }
 .vc-plan.is-highlight .vc-checklist li::before { border-color: var(--gold); }
+/* 7 Dec 2026 — the founding offer: a navy band with a gold hairline, the live «Απομένουν Χ από 50» and a slim gold meter;
+   under each plan the founding price (regular struck through). At 0 places the band turns quiet and the prices go. */
+.vc-founding { position: relative; justify-self: center; width: min(100%, 760px); box-sizing: border-box; margin: 0; padding: var(--space-4) var(--space-5); background: var(--navy); color: var(--on-navy); border-radius: var(--r-xl); border-top: 2px solid var(--gold); text-align: center; display: grid; gap: 6px; }
+.vc-founding p { margin: 0; }
+.vc-founding__eyebrow { font: 700 .75rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.vc-founding__title { font: 600 1.35rem/1.25 var(--serif); color: var(--on-navy); text-wrap: balance; }
+.vc-founding__count { font-weight: 650; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.vc-founding__bar { height: 6px; width: min(100%, 320px); justify-self: center; background: rgba(255, 255, 255, .14); border-radius: var(--r-pill); overflow: hidden; }
+.vc-founding__bar[hidden] { display: none; }
+.vc-founding__bar span { display: block; height: 100%; width: 0; background: var(--gold); border-radius: inherit; transition: width .6s ease; }
+.vc-founding__note { font-size: .875rem; color: var(--on-navy-2); }
+.vc-founding__note a { color: var(--gold-2); }
+.vc-founding.is-full { background: var(--sand); color: var(--ink); border-top-color: var(--line); }
+.vc-founding.is-full :is(.vc-founding__title, .vc-founding__count) { color: var(--navy); }
+.vc-founding.is-full .vc-founding__eyebrow { color: var(--gold-ink); }
+.vc-founding.is-full .vc-founding__note { display: none; }
+.vc-founding-prices { margin: -4px 0 var(--space-2); font-size: .95rem; }
+.vc-founding-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--gold-soft); color: var(--navy); }
+.vc-founding-price[hidden] { display: none; }
+.vc-founding-price s { color: var(--muted); }
+.vc-founding-price strong { font-weight: 700; }
+.vc-plan.is-highlight .vc-founding-price { background: rgba(217, 173, 90, .18); color: var(--on-navy); }
+.vc-plan.is-highlight .vc-founding-price s { color: var(--on-navy-2); }
+.vc-founding-checkout { border-left: 3px solid var(--gold); padding-left: var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .vc-founding__bar span { transition: none; } }
 /* 8.6.1 (Connect 1.12, ideas track 27–29) — family folder, trusted person's page, policy explainer, claim companion */
 .vc-details { margin: var(--space-4) 0 0; border-top: 1px solid var(--line); padding-top: var(--space-3); }
 .vc-details > summary { cursor: pointer; font-weight: 650; color: var(--navy); min-height: 44px; display: flex; align-items: center; }
@@ -1285,6 +1310,34 @@ main:focus { outline: none; }
 .vero-term .vero-term__alt { margin: 0 0 var(--space-2); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9rem; color: var(--muted); }
 .vero-term .vero-term__alt strong { color: var(--ink-2); font-weight: 600; }
 .vero-term .vero-term__text { margin: 0; color: var(--ink-2); }
+/* 8.7.2 — 301 terms in subject groups: the box and the group jump bar stay under the site header while scrolling (site.js
+   builds .vero-glossary__bar); every term has an anchor and lights up when linked to; «why it matters» and related terms */
+.vero-glossary__jump { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 0 0 var(--space-5); font-size: .9rem; }
+.vero-glossary__jump > span { color: var(--muted); font-weight: 600; margin-right: 4px; }
+.vero-glossary__jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--paper); color: var(--navy); text-decoration: none; white-space: nowrap; }
+.vero-glossary__jump a:hover { border-color: var(--navy); }
+.vero-glossary__jump a span { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.vero-glossary__jump a[hidden] { display: none; }
+.vero-glossary__bar { position: sticky; top: var(--header-h); z-index: 5; margin: 0 calc(-1 * var(--space-3)) var(--space-4); padding: var(--space-3) var(--space-3) var(--space-2); background: var(--cream); border-bottom: 1px solid var(--line); }
+.vero-glossary__bar .vero-glossary__search { margin: 0 0 var(--space-2); }
+.vero-glossary__bar .vero-glossary__label { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vero-glossary__bar .vero-glossary__jump { margin: 0; gap: 6px; font-size: .84rem; }
+.vero-glossary__bar .vero-glossary__jump a { min-height: 32px; padding: 2px 10px; gap: 4px; }
+@media (max-width: 760px) { .vero-glossary__bar .vero-glossary__jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; } }
+.vero-glossary__bar .vero-glossary__jump > span { display: none; }
+.vero-glossary:not(.is-enhanced) .vero-glossary__count { display: none; }
+.vero-glossary__count { margin: 0 0 var(--space-3); color: var(--muted); font-size: .95rem; }
+.vero-glossary__group { margin: 0 0 var(--space-6); }
+.vero-glossary__group[hidden] { display: none; }
+.vero-glossary__heading { margin: 0 0 var(--space-3); font-size: 1.45rem; scroll-margin-top: calc(var(--header-h) + var(--vero-gl-bar, 0px) + 16px); }
+.vero-glossary__group > .vero-note { margin: 0 0 var(--space-3); }
+.vero-term[hidden] { display: none; }
+.vero-term .vero-term__name { scroll-margin-top: calc(var(--header-h) + var(--vero-gl-bar, 0px) + 24px); }
+.vero-term:has(> .vero-term__name:target) { background: var(--gold-soft); box-shadow: 0 0 0 var(--space-3) var(--gold-soft); border-radius: 2px; }
+.vero-term .vero-term__why { margin: var(--space-2) 0 0; color: var(--ink-2); font-size: .95rem; }
+.vero-term .vero-term__why strong { color: var(--navy); font-weight: 650; }
+.vero-term .vero-term__related { margin: var(--space-2) 0 0; font-size: .9rem; color: var(--muted); }
+.vero-term .vero-term__related span { font-weight: 600; margin-right: 2px; }
 
 /* «Send to a friend» under a guide sits in the reading column, like the text above it (tools keep the wide row) */
 .page-article:not(.page-article--tool) > .vero-share { max-width: calc(var(--content) + 2 * var(--gutter)); }
@@ -1292,7 +1345,7 @@ main:focus { outline: none; }
 /* printable summary of a tool result / a checklist the visitor builds */
 @media print {
   .page-hero__icon { box-shadow: none; border: 1px solid #000; background: none; color: #000; }
-  .vero-iconpanel, .vero-backlink, .vero-picker__controls, .vero-glossary__search, .vero-glossary__empty { display: none !important; }
+  .vero-iconpanel, .vero-backlink, .vero-picker__controls, .vero-glossary__search, .vero-glossary__empty, .vero-glossary__bar, .vero-glossary__jump, .vero-glossary__count { display: none !important; }
   .entry > .vero-steps > li::before { box-shadow: none; border: 1px solid #000; background: #fff; color: #000; }
   .entry > .vero-steps > li::after { background: #999; }
   .vero-compare__item { break-inside: avoid; border-color: #999; }
@@ -1396,6 +1449,9 @@ main:focus { outline: none; }
   --vero-icon-print: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M7 8V3.5h10V8'/><path d='M7 17H4v-6.5A2.5 2.5 0 0 1 6.5 8h11a2.5 2.5 0 0 1 2.5 2.5V17h-3'/><path d='M7 13.5h10V21H7z'/></svg>");
   --vero-icon-shield: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/><path d='M9 12l2 2 4-4'/></svg>");
   --vero-icon-globe: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'/><path d='M3 12h18'/><path d='M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18'/></svg>");
+  --vero-icon-baby: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M4 10h9.5V4.5A7 7 0 0 1 20 11.5V13a3 3 0 0 1-3 3H8a4 4 0 0 1-4-4z'/><path d='M2.5 6.5H4V10'/><path d='M8.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z'/></svg>");
+  --vero-icon-question: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4V16A2.5 2.5 0 0 1 4 13.5z'/><path d='M9.8 7.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2'/><path d='M12 14h.01'/></svg>");
+  --vero-icon-refused: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3h8.5L19 7.5V21H6z'/><path d='M14 3v5h5'/><path d='M9.5 12.5l5 5M14.5 12.5l-5 5'/></svg>");
 }
 .is-icon-life { --vero-icon: var(--vero-icon-life); }
 .is-icon-health { --vero-icon: var(--vero-icon-health); }
@@ -1423,6 +1479,9 @@ main:focus { outline: none; }
 .is-icon-print { --vero-icon: var(--vero-icon-print); }
 .is-icon-shield { --vero-icon: var(--vero-icon-shield); }
 .is-icon-globe { --vero-icon: var(--vero-icon-globe); }
+.is-icon-baby { --vero-icon: var(--vero-icon-baby); }
+.is-icon-question { --vero-icon: var(--vero-icon-question); }
+.is-icon-refused { --vero-icon: var(--vero-icon-refused); }
 /* <<< icons */
 
 /* ==========================================================================================================================
@@ -1447,7 +1506,7 @@ main:focus { outline: none; }
   .site-header, .pro-header, .pro-band, .advisor-strip, .site-footer, .crumbs, .crumbs-wrap, .skip-link, .lang-notice, .menu-toggle, .topic-filter,
   .vero-assist, .vero-share, .vero-print-link, .vero-filmblock, .vero-filmband, .vero-film, video, audio, iframe, .wp-block-embed,
   .wp-block-buttons, .wp-block-button, .btn, .vc-btn, .vc-actions, .vero-cta, .vero-related, .vero-backlink, .vero-iconpanel,
-  .vero-picker__controls, .vero-glossary__search, .vero-glossary__empty, .vc-account-nav, .vero-pager, .page-hero__media, .page-hero__bg,
+  .vero-picker__controls, .vero-glossary__search, .vero-glossary__empty, .vero-glossary__bar, .vero-glossary__jump, .vero-glossary__count, .vc-account-nav, .vero-pager, .page-hero__media, .page-hero__bg,
   .page-hero__icon, .vero-arch, .vt-form, .vt-actions, .vt-invite, .vt-peek, .vt-linkbox, .vt-status, .vt-result, .vero-tool-wrap > :not(.vero-tool), .vt-index-consent,
   .vc-hp, .vero-anchor-ratings, .vc-ratings, .site-footer__social, .vero-hero::after, .page-hero::after { display: none !important; }
   /* forms do not print; a form that has just confirmed something (a booking, a message) prints only its confirmation */
@@ -1537,6 +1596,8 @@ main:focus { outline: none; }
   .vero-twocol, .vero-split { display: block !important; }
   .vero-term { padding: 2.6mm 0 !important; border-top: .4pt solid var(--p-rule) !important; }
   .vero-term h3 { margin: 0 0 .8mm !important; font-size: 10.4pt !important; }
+  .vero-term .vero-term__related { display: none !important; }
+  .vero-glossary__heading { break-after: avoid; font-size: 13pt !important; margin: 5mm 0 2mm !important; }
   .vero-picker__group { margin: 0 0 3mm !important; padding: 3mm 0 0 !important; }
   .vero-picker__group > :first-child { margin-top: 0 !important; }
   main details > summary { list-style: none; font-weight: 650; color: var(--navy); break-after: avoid; }
@@ -1658,9 +1719,463 @@ main:focus { outline: none; }
   .vero-summary { background: var(--p-tint) !important; border: .5pt solid var(--p-rule) !important; border-top: 1.6pt solid var(--p-gold) !important; border-radius: 2mm; padding: 3mm 4mm !important; margin: 4mm 0 !important; width: auto !important; max-width: none !important; font-size: 9pt; break-inside: avoid; }
   .vero-questions li { break-inside: avoid; }
   .vero-questions li::before { background: #fff; color: #000; border: .6pt solid #000; }
+} /* 8.8.0: this print block was never closed (the rules after it were read as print-only) */
 /* 8.6.1 — the policy explainer prints the summary only (connect.ts html.vc-printing-explainer) */
 @media print {
   html.vc-printing-explainer .vc-explainer > :not(.vc-explainer__out) { display: none !important; }
   html.vc-printing-explainer .vc-explainer__out form { display: none !important; }
   .vc-chips, [data-vc-upload], .vc-family .vc-details:not([open]) { display: none !important; }
 }
+
+/* ---------- 8.8.0 (owner, 17 Oct 2026): «Με δυο λόγια» / "In short" / «Коротко» — the short answer first ----------
+   The first box of an article (blocks.mjs inShort(), content/summaries.mjs): the direct answer in one or two sentences, a
+   little larger, then three or four points. Navy rule on the left so it reads apart from the gold-topped «at a glance». */
+.vero-inshort { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: var(--r-sm); padding: var(--space-4) var(--space-5); margin-block: var(--space-4) var(--space-5); }
+.entry > .vero-inshort { width: calc(100% - 2 * var(--gutter)); max-width: var(--content); }
+.vero-inshort > .vero-inshort__title { margin: 0 0 var(--space-2); color: var(--navy); font-size: .8rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.vero-inshort > .vero-inshort__answer { margin: 0 0 var(--space-3); font-size: 1.12rem; line-height: 1.5; font-weight: 500; color: var(--ink); }
+.vero-inshort ul { margin: 0; padding-left: 1.15em; }
+.vero-inshort li + li { margin-top: .4em; }
+@media (max-width: 600px) { .vero-inshort { padding: var(--space-3) var(--space-4); } .vero-inshort > .vero-inshort__answer { font-size: 1.05rem; } }
+@media print {
+  .vero-inshort { background: #fff !important; border: .5pt solid var(--p-rule) !important; border-left: 2pt solid #000 !important; border-radius: 2mm; padding: 3mm 4mm !important; margin: 0 0 4mm !important; width: auto !important; max-width: none !important; font-size: 9pt; break-inside: avoid; }
+  .vero-inshort > .vero-inshort__title { color: #000 !important; }
+  .vero-inshort > .vero-inshort__answer { font-size: 10.5pt; }
+}
+/* ---------- 8.8.0 (owner, 17 Oct 2026): easier for ordinary people — «Τι σας απασχολεί;», «Αα», «Ακούστε» / «Εκτύπωση» ---------- */
+/* text size: the type scale is in rem, so one factor on <html> enlarges every text (inc/a11y.php sets it before paint) */
+html { font-size: calc(100% * var(--vero-text-scale, 1)); }
+html[data-vero-text="1"] { --vero-text-scale: 1.15; }
+html[data-vero-text="2"] { --vero-text-scale: 1.3; }
+
+/* high contrast: black text on white, darker lines and links, links always underlined, a thicker focus ring */
+html[data-vero-contrast="on"] {
+  --ink: #000; --ink-2: #111; --muted: #2a2a2a; --line: #6f665a; --line-2: #4b443a; --cream: #fff; --paper: #fff; --sand: #f2ede4;
+  --navy-3: #00264d; --gold-ink: #5a3d00; --on-navy: #fff; --on-navy-2: #fff; --info-soft: #fff; --warn-soft: #fff; --ok-soft: #fff; --risk-soft: #fff;
+  --focus: 0 0 0 3px #fff, 0 0 0 6px #000;
+}
+html[data-vero-contrast="on"] body { background: #fff; }
+html[data-vero-contrast="on"] main a:not(.wp-block-button__link):not(.btn):not(.vc-btn) { text-decoration: underline; text-decoration-thickness: 2px; }
+html[data-vero-contrast="on"] :is(.vero-tile, .vero-card, .vero-stepcard, .vero-path, .vero-note, .vero-summary, .vero-compare__item, .post-card) { border-color: #000; }
+html[data-vero-contrast="on"] .page-hero--photo::before { background: rgba(6, 27, 45, .95); }
+html[data-vero-contrast="on"] :is(.vero-hero, .page-hero--navy, .page-hero--photo, .is-navy, .site-footer) :is(p, li, small, span) { color: #fff; }
+
+/* «Αα» in the header (parts/a11y-tools.php) */
+.a11y { position: relative; display: inline-flex; }
+.a11y-btn { border: 1px solid rgba(248, 241, 229, .28); background: transparent; cursor: pointer; padding: 0 9px; }
+.a11y-btn__aa { font: 600 1.05rem/1 var(--serif); letter-spacing: .01em; }
+.a11y-btn.is-set { border-color: var(--gold); color: var(--gold); }
+.a11y-btn[aria-expanded="true"] { background: rgba(248, 241, 229, .14); }
+.a11y-panel { position: absolute; top: calc(100% + 12px); right: 0; z-index: 70; width: 320px; padding: 16px; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-2); text-align: left; }
+.a11y-panel__title { font: 600 1.1rem/1.3 var(--serif); color: var(--navy); margin: 0 0 12px; }
+.a11y-panel__label { font-size: .85rem; font-weight: 650; color: var(--muted); margin: 0 0 6px; }
+.a11y-panel__sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+.a11y-panel__size, .a11y-panel__toggle { border: 1.5px solid var(--line-2); border-radius: var(--r-sm); background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; }
+.a11y-panel__size { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-height: 68px; padding: 6px 4px 8px; font-size: .8rem; line-height: 1.2; text-align: center; }
+.a11y-panel__a { font-family: var(--serif); font-weight: 600; line-height: 1; color: var(--navy); }
+.a11y-panel__a.is-0 { font-size: 1.05rem; } .a11y-panel__a.is-1 { font-size: 1.3rem; } .a11y-panel__a.is-2 { font-size: 1.6rem; }
+.a11y-panel__size[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+.a11y-panel__size[aria-pressed="true"] .a11y-panel__a { color: var(--gold); }
+.a11y-panel__toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; text-align: left; font-size: .95rem; }
+.a11y-panel__switch { position: relative; flex: none; width: 42px; height: 24px; border-radius: 999px; background: var(--line-2); }
+.a11y-panel__switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.a11y-panel__toggle[aria-pressed="true"] .a11y-panel__switch { background: var(--navy); }
+.a11y-panel__toggle[aria-pressed="true"] .a11y-panel__switch::after { left: 21px; background: var(--gold); }
+.a11y-panel__size:hover, .a11y-panel__toggle:hover { border-color: var(--navy); }
+.a11y-panel__note { font-size: .8rem; color: var(--muted); margin: 10px 0 0; line-height: 1.4; }
+/* phones and tablets: the panel opens under the header, across the screen (the button is not at the edge) */
+@media (max-width: 720px) {
+  .a11y-panel { position: fixed; top: calc(var(--header-h) + 8px); left: var(--gutter); right: var(--gutter); width: auto; max-height: calc(100vh - var(--header-h) - 24px); overflow-y: auto; }
+}
+/* phones: «Αα» joins the header's controls — the account link goes to the menu (where it already is: Σύνδεση / Ο λογαριασμός
+   μου), the icon buttons get a little narrower and the word AVRASTRO takes what is left (84px on a 390px phone); below 370px
+   with three languages the mark stands alone, as it does below 360px without «Αα» */
+@media (max-width: 479px) {
+  .site-header:has(.a11y:not([hidden])) .header-row { gap: var(--space-2); }
+  .site-header:has(.a11y:not([hidden])) .header-tools { gap: 2px; }
+  .site-header:has(.a11y:not([hidden])) .header-tools .account-btn { display: none; }
+  .site-header:has(.a11y:not([hidden])) .header-tools .a11y-btn { min-width: 38px; padding: 0 4px; }
+  .site-header:has(.a11y:not([hidden])) .header-tools > .icon-btn { min-width: 40px; padding: 0 6px; }
+  .site-header:has(.a11y:not([hidden])) .header-row .brand__word { width: clamp(56px, calc(100vw - 306px), 120px); }
+  .a11y-btn__aa { font-size: 1rem; }
+}
+@media (max-width: 369px) { .site-header:has(.a11y:not([hidden])):has(.lang-switch a:nth-child(3)) .header-row .brand__word { display: none; } }
+/* AVRASTRO Pro keeps its short menu in the bar down to 900px: a little less room between the links next to «Αα» */
+@media (min-width: 901px) and (max-width: 1240px) { .site-header--pro:has(.a11y:not([hidden])) .pro-nav { gap: var(--space-3); } .site-header--pro:has(.a11y:not([hidden])) .pro-nav__link { padding: 0 8px; } }
+
+/* «Ακούστε» / «Εκτύπωση» under the title (parts/read-tools.php) */
+.vero-readtools { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--space-4) 0 0; }
+.vero-readtools__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1.5px solid var(--navy); border-radius: var(--r-pill);
+  background: var(--navy); color: var(--on-navy); font-weight: 650; font-size: .95rem; line-height: 1.2; cursor: pointer; }
+.vero-readtools__btn:hover { background: var(--navy-3); border-color: var(--navy-3); }
+.vero-readtools__btn.is-quiet { background: transparent; color: var(--navy); border-color: var(--line-2); }
+.vero-readtools__btn.is-quiet:hover { border-color: var(--navy); background: var(--paper); }
+.vero-readtools__pause, .vero-readtools__btn.is-playing .vero-readtools__play { display: none; }
+.vero-readtools__btn.is-playing .vero-readtools__pause { display: inline; }
+:is(.page-hero--navy, .page-hero--photo) .vero-readtools__btn { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+:is(.page-hero--navy, .page-hero--photo) .vero-readtools__btn.is-quiet { background: transparent; border-color: rgba(248, 241, 229, .55); color: var(--on-navy); }
+/* the passage being read */
+main .is-reading { background: var(--gold-soft); box-shadow: 0 0 0 4px var(--gold-soft); border-radius: 4px; }
+
+/* homepage «Τι σας απασχολεί;» (content/blocks.mjs askBox(), form and button from inc/a11y.php) */
+.vero-ask { padding-block: clamp(40px, 5vw, 72px); }
+.vero-ask > *, .vero-ask > h2, .vero-ask > .vero-intro { max-width: calc(960px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.vero-ask > .vero-intro { margin-bottom: var(--space-5); }
+.vero-ask__form { display: flex; gap: 10px; margin-bottom: var(--space-4); }
+.vero-ask__field { position: relative; flex: 1 1 auto; min-width: 0; }
+.vero-ask__glass { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.vero-ask__input { width: 100%; min-height: 62px; padding: 0 20px 0 54px; border: 2px solid var(--line-2); border-radius: var(--r-pill); background: #fff; color: var(--ink);
+  font-size: 1.12rem; box-shadow: var(--shadow-1); text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.vero-ask__input::placeholder { color: var(--muted); opacity: 1; }
+.vero-ask__input:hover { border-color: var(--gold-ink); }
+.vero-ask__input:focus, .vero-ask__input:focus-visible { outline: none; border-color: var(--navy); box-shadow: var(--focus); }
+.vero-ask__go { flex: none; min-height: 62px; padding: 0 28px; border: 0; border-radius: var(--r-pill); background: var(--navy); color: var(--on-navy); font-weight: 650; font-size: 1.05rem; cursor: pointer; }
+.vero-ask__go:hover { background: var(--navy-3); }
+.vero-ask__chat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.vero-ask__chatbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 14px; border: 1.5px solid var(--gold); border-radius: var(--r-pill);
+  background: var(--paper); color: var(--navy); font-weight: 650; font-size: 1rem; cursor: pointer; }
+.vero-ask__chatbtn svg { color: var(--gold-ink); flex: none; }
+.vero-ask__chatbtn:hover { background: var(--gold-soft); }
+.vero-ask__chatnote { font-size: .9rem; color: var(--muted); }
+.vero-ask__subtitle { font-family: var(--sans); font-size: 1rem; font-weight: 650; letter-spacing: 0; color: var(--ink-2); margin: var(--space-6) auto var(--space-3); }
+.vero-ask__list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 auto; }
+.vero-ask__list > li { margin: 0; }
+.vero-ask__item a { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; height: 100%; min-height: 112px; padding: 14px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; color: var(--navy); font-weight: 650; font-size: 1.02rem; line-height: 1.28;
+  text-decoration: none; box-shadow: var(--shadow-1); }
+.vero-ask__item a::before { content: ""; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px var(--gold-soft); }
+.vero-ask__item a::after { content: ""; position: absolute; left: 25px; top: 25px; width: 24px; height: 24px; background: var(--gold);
+  -webkit-mask: var(--vero-icon) center / contain no-repeat; mask: var(--vero-icon) center / contain no-repeat; }
+.vero-ask__item a:hover { border-color: var(--gold); color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; }
+.vero-ask__item a:focus-visible { box-shadow: var(--focus); }
+@media (min-width: 640px) {
+  .vero-ask__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .vero-ask__item a { flex-direction: row; align-items: center; min-height: 84px; padding: 14px 16px; }
+  .vero-ask__item a::after { left: 27px; top: 50%; margin-top: -12px; }
+}
+@media (min-width: 1000px) { .vero-ask__list { grid-template-columns: repeat(5, minmax(0, 1fr)); } .vero-ask__item a { flex-direction: column; align-items: flex-start; min-height: 132px; } .vero-ask__item a::after { left: 25px; top: 25px; margin-top: 0; } }
+@media (max-width: 560px) {
+  .vero-ask__form { flex-direction: column; }
+  .vero-ask__input { font-size: 1rem; min-height: 56px; padding-left: 48px; }
+  .vero-ask__glass { left: 17px; }
+  .vero-ask__go { width: 100%; min-height: 52px; }
+  .vero-ask__chatbtn { width: 100%; justify-content: center; }
+  /* the largest text size: one situation per row, the icon beside the words (long words are never cut) */
+  html[data-vero-text="2"] .vero-ask__list { grid-template-columns: minmax(0, 1fr); }
+  html[data-vero-text="2"] .vero-ask__item a { flex-direction: row; align-items: center; min-height: 76px; }
+  html[data-vero-text="2"] .vero-ask__item a::after { top: 50%; margin-top: -12px; }
+}
+/* ---------- 8.10.0 (owner, 17 Oct 2026): «Τι σας απασχολεί;» more polished — centred heading, one search pill with the
+   button inside, and the situations as photo cards (picture above, words below) in a sideways band with arrows ---------- */
+.vero-ask { text-align: center; }
+.vero-ask > .vero-ask__title { font-size: clamp(2rem, 4.2vw, 2.9rem); margin-bottom: var(--space-2); }
+.vero-ask > .vero-intro { max-width: calc(680px + 2 * var(--gutter)); color: var(--muted); }
+.vero-ask > .vero-ask__form { max-width: calc(760px + 2 * var(--gutter)); }
+.vero-ask .vero-ask__form { position: relative; display: block; }
+.vero-ask .vero-ask__input { min-height: 64px; padding-right: 170px; border: 1.5px solid var(--line-2); box-shadow: 0 10px 30px rgba(6, 27, 45, .08); font-size: 1.05rem; }
+.vero-ask .vero-ask__go { position: absolute; right: calc(var(--gutter) + 7px); top: 7px; min-height: 50px; padding: 0 26px; background: var(--gold); color: var(--navy); }
+.vero-ask .vero-ask__go:hover { background: var(--gold-ink); color: #fff; }
+.vero-ask .vero-ask__chat { justify-content: center; margin-top: var(--space-3); }
+.vero-ask .vero-ask__chatbtn { background: #fff; }
+.vero-ask .vero-ask__chatnote { flex-basis: 100%; }
+.vero-ask > .vero-ask__subtitle { margin-top: var(--space-6); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+/* the band: full width, cards snap into place, arrows on both sides (site.js) */
+.vero-ask > .vero-ask__rail { position: relative; max-width: calc(1180px + 2 * var(--gutter)); }
+.vero-ask .vero-ask__list { display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+  padding: 6px 4px 18px; margin: 0; list-style: none; scrollbar-width: none; text-align: left; }
+.vero-ask .vero-ask__list::-webkit-scrollbar { display: none; }
+.vero-ask .vero-ask__list > .has-photo { flex: 0 0 clamp(210px, 23%, 260px); scroll-snap-align: start; }
+.vero-ask .has-photo a { display: flex; flex-direction: column; gap: 0; height: 100%; min-height: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: #fff; color: var(--navy); text-decoration: none; box-shadow: 0 6px 18px rgba(6, 27, 45, .07); }
+.vero-ask .has-photo a::before, .vero-ask .has-photo a::after { content: none; display: none; }
+.vero-ask .vero-ask__photo { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; background: var(--sand); }
+.vero-ask .vero-ask__label { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 16px; font: 600 1.06rem/1.3 var(--serif); }
+.vero-ask .vero-ask__label::after { content: "→"; flex: none; color: var(--gold-ink); font-family: var(--sans); font-weight: 600; }
+.vero-ask .has-photo a:hover { border-color: var(--gold); text-decoration: none; }
+.vero-ask .has-photo a:hover .vero-ask__label { color: var(--navy-3); }
+.vero-ask .has-photo a:focus-visible { box-shadow: var(--focus); }
+.vero-ask__arrow { position: absolute; top: calc(50% - 32px); z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%;
+  background: #fff; color: var(--navy); box-shadow: var(--shadow-2); cursor: pointer; }
+.vero-ask__arrow:hover { border-color: var(--gold); color: var(--gold-ink); }
+.vero-ask__arrow:focus-visible { box-shadow: var(--focus); outline: none; }
+.vero-ask__arrow[disabled] { opacity: .35; cursor: default; }
+.vero-ask__arrow.is-prev { left: calc(var(--gutter) - 20px); }
+.vero-ask__arrow.is-next { right: calc(var(--gutter) - 20px); }
+.vero-ask__arrow svg { width: 22px; height: 22px; }
+@media (max-width: 600px) {
+  .vero-ask .vero-ask__input { padding-right: 20px; }
+  .vero-ask .vero-ask__go { position: static; width: 100%; margin-top: 10px; }
+  .vero-ask .vero-ask__list > .has-photo { flex-basis: 72%; }
+  .vero-ask__arrow { width: 40px; height: 40px; top: calc(50% - 30px); }
+  .vero-ask__arrow.is-prev { left: 6px; } .vero-ask__arrow.is-next { right: 6px; }
+}
+html[data-vero-contrast="on"] .vero-ask .has-photo a, html[data-vero-contrast="on"] .vero-ask__arrow { border-color: #000; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .a11y-panel__switch::after { transition: left .15s var(--ease), background-color .15s var(--ease); }
+  .vero-ask__item a { transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease); }
+  .vero-ask__item a:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+  .vero-ask .has-photo .vero-ask__photo { transition: transform .5s var(--ease); }
+  .vero-ask .has-photo a:hover .vero-ask__photo { transform: scale(1.04); }
+}
+
+@media print {
+  .a11y, .a11y-panel, .vero-readtools, .vero-ask__form, .vero-ask__chat, .vero-ask__arrow { display: none !important; }
+  main .is-reading { background: none !important; box-shadow: none !important; }
+  html { font-size: 100%; }
+  /* «Τι κάνω αν…» guides and articles (body.vero-checkboxes): a checklist prints with empty boxes to tick on paper */
+  .vero-checkboxes .vero-checklist li::before { width: 3.2mm !important; height: 3.2mm !important; top: .28em !important; border: .8pt solid var(--p-ink) !important; border-radius: .6mm; transform: none !important; }
+  .vero-checkboxes .vero-checklist li { padding-left: 6.4mm !important; }
+}
+
+/* >>> anon-questions (17 Oct 2026): «Ρωτήστε ανώνυμα» — [vero_ask_anonymously] (plugin includes/anon-questions.php) */
+.vero-anonq { max-width: var(--content); margin: 0 auto; padding: clamp(20px, 4vw, 32px); background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
+.vero-anonq > h2 { margin-top: 0; }
+.vero-anonq__intro { margin: 0 0 var(--space-4); color: var(--ink-2); }
+.vero-anonq__privacy { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); background: var(--info-soft); border-radius: var(--r-sm); color: var(--navy-3); font-size: .95rem; line-height: 1.55; }
+.vero-anonq__count { margin: 6px 0 0; text-align: right; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vero-anonq .vc-actions { margin-top: var(--space-4); }
+.vero-anonq .vc-actions .vc-btn { min-height: 48px; }
+.vero-anonq__done:focus { outline: none; }
+.vero-anonq__done h3 { margin: 0 0 var(--space-3); }
+.vero-anonq__masked { padding: var(--space-3) var(--space-4); background: var(--warn-soft); color: var(--warn); border-radius: var(--r-sm); font-size: .95rem; }
+.vero-anonq__links { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-2); }
+.vero-anonq__links a, .vero-anonq__chat { display: flex; align-items: center; gap: 10px; min-height: 48px; width: 100%; padding: 10px 16px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: #fff; color: var(--navy); font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+.vero-anonq__links a::after, .vero-anonq__chat::after { content: "→"; margin-left: auto; color: var(--gold-ink); }
+.vero-anonq__links a:hover, .vero-anonq__chat:hover { border-color: var(--navy); }
+.vero-anchor-ask .vero-backlink { text-align: center; margin-top: var(--space-3); }
+html[data-vero-contrast="on"] .vero-anonq, html[data-vero-contrast="on"] .vero-anonq__links a, html[data-vero-contrast="on"] .vero-anonq__chat { border-color: #000; }
+@media print { .vero-anonq__form, .vero-anonq__done [data-anonq-again], .vero-anonq__chat { display: none !important; } }
+/* <<< anon-questions */
+/* ===================================================================================================================   BEGIN policy explainer photos (17 Oct 2026, «Φωτογραφίστε το συμβόλαιό σας»; plugin views/features.php + assets/explainer-photos.js)
+   ========================================================================================================================== */
+.vc-ex-signin__list { margin: var(--space-3) 0 var(--space-4); padding-left: 1.2em; }
+.vc-ex-signin__list li { margin: var(--space-1) 0; }
+.vc-explainer .vc-ex-photos { margin-bottom: var(--space-5); }
+.vc-ex-step { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--ink-2); }
+.vc-ex-photos__cover { background: var(--warn-soft); border-radius: var(--r-md); padding: var(--space-3) var(--space-4); color: var(--ink); }
+.vc-ex-photos__pick .vc-label { display: block; font-weight: 600; margin-bottom: var(--space-2); }
+.vc-ex-photos__btn { position: relative; overflow: hidden; cursor: pointer; margin: 0 var(--space-2) var(--space-2) 0; }
+.vc-ex-photos__btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.vc-ex-photos__input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.vc-ex-photos__list { list-style: none; margin: var(--space-3) 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.vc-ex-photo { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--space-3); background: var(--cream); }
+.vc-ex-photo__head { font-weight: 600; margin: 0 0 var(--space-2); }
+.vc-ex-photo__tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.vc-ex-photo__tools .vc-btn { padding: .35em .8em; font-size: .875rem; min-height: 40px; }
+.vc-ex-photo__tools .vc-btn[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); }
+.vc-ex-photo__view canvas { display: block; width: 100%; height: auto; border-radius: var(--r-sm); background: #fff; }
+.vc-ex-photo__view.is-covering canvas { cursor: crosshair; touch-action: none; outline: 2px dashed var(--gold); outline-offset: 2px; }
+@media print { .vc-ex-photos, .vc-ex-signin { display: none !important; } }
+/* END policy explainer photos ============================================================================================ */
+/* ==== BEGIN tools-b (17 Oct 2026): «Οικογενειακό πλάνο έκτακτης ανάγκης» (.vt-plan, packages/tools forms/family-plan-dom.ts)
+   and the checklist result of «Πριν υπογράψω» (.vt-checklist / .vt-cta, packages/tools browser.ts) ==== */
+.vt.vt-plan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.vt.vt-plan > * { grid-column: 1 !important; grid-row: auto !important; }
+.vt-plan-numbers { background: var(--navy); color: var(--on-navy); border-radius: var(--r-xl); padding: clamp(16px, 3vw, 24px); }
+.vt-plan-numbers-title { margin: 0 0 var(--space-2); font-weight: 650; color: var(--gold-2); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; }
+.vt-plan-numbers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2) var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.vt-plan-numbers li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vt-plan-numbers li span { color: var(--on-navy-2); font-size: .9rem; min-width: 0; }
+.vt-plan-number { font: 600 1.6rem/1.1 var(--serif); color: var(--gold); text-decoration: none; white-space: nowrap; }
+.vt-plan-number:hover, .vt-plan-number:focus-visible { color: var(--gold-2); text-decoration: underline; }
+.vt-plan-privacy { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--r-sm); background: var(--ok-soft); color: var(--ok); font-weight: 560; font-size: .95rem; }
+.vt-plan-intro { grid-column: 1 / -1; }
+.vt-plan-intro.is-warn { padding: var(--space-2) var(--space-3); border-radius: var(--r-xs); background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.vt-plan-section.is-people, .vt-plan-section.is-numbers, .vt-plan-section.is-policies, .vt-plan-section.is-notes { grid-template-columns: minmax(0, 1fr); }
+.vt-plan-row { display: grid; gap: var(--space-2) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); align-items: end; min-width: 0; }
+.vt-plan-row + .vt-plan-row { margin-top: calc(-1 * var(--space-2)); }
+.vt-plan-notes { min-height: 110px; resize: vertical; font-variant-numeric: normal; }
+.vt-plan-keep { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--paper); }
+.vt-plan-keep input { width: 22px; height: 22px; margin: 0; accent-color: var(--navy); }
+.vt-plan-keep label { font-weight: 600; color: var(--navy); cursor: pointer; }
+.vt-plan-keep .vt-help { grid-column: 2; }
+.vt-plan .vt-btn[data-action="clear"] { border-color: var(--risk); color: var(--risk); }
+.vt-plan .vt-btn[data-action="clear"]:hover { background: var(--risk); color: #fff; }
+@media (max-width: 600px) {
+  .vt-plan-row + .vt-plan-row { margin-top: 0; padding-top: var(--space-3); border-top: 1px dashed var(--line); }
+  .vt-plan-row .vt-label.vt-visually-hidden { position: static !important; width: auto; height: auto; margin: 0; clip: auto; white-space: normal; overflow: visible; }
+}
+.vt-checklist { padding-top: var(--space-3); border-top: 1px solid rgba(248, 241, 229, .14); }
+.vt-checklist-title { margin: 0 0 var(--space-2); font-weight: 650; color: var(--on-navy); }
+.vt-checklist-list { margin: 0; padding-left: 1.5em; display: grid; gap: var(--space-3); color: var(--on-navy); }
+.vt-checklist-list li::marker { color: var(--gold); font-weight: 650; }
+.vt-checklist-text { display: block; }
+.vt-checklist-source { display: block; margin-top: 2px; font-size: .85rem; color: var(--on-navy-2); }
+.vt-checklist-source a, .vt-cta a { color: var(--gold-2); }
+.vt-cta { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--r-sm); background: rgba(217, 173, 90, .14); color: var(--on-navy); font-size: .95rem; }
+.vt-cta-link { font-weight: 650; }
+.vero-tool-wrap:has(.vt-plan) > .vc-note { display: none; } /* "sign in to save" does not apply: the plan is never sent */
+html[data-vero-contrast="on"] .vt-plan-number, html[data-vero-contrast="on"] .vt-checklist-source a { color: #fff; }
+@media print {
+  /* «Πριν υπογράψω» on paper: a box to tick before each point, the article under it */
+  .vt-print-checklist { margin: 0; padding: 0; list-style: none; }
+  .vt-print-checklist li { position: relative; padding: 0 0 0 7mm; margin: 0 0 2.2mm; font-size: 9pt; line-height: 1.45; color: var(--p-ink); break-inside: avoid; }
+  .vt-print-checklist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 3.4mm; height: 3.4mm; border: .8pt solid var(--p-ink); border-radius: .6mm; background: none; }
+  .vt-print-checklist-text { display: block; }
+  .vt-print-checklist-source { display: block; font-size: 7.4pt; color: var(--p-muted); }
+  .vt-print-cta { margin: 0 0 4mm; font-size: 8.6pt; color: var(--p-ink-2); }
+  /* the family plan: one A4 sheet for the fridge */
+  .vt-plan-print { font-size: 8.4pt; line-height: 1.35; color: #000; }
+  .vt-plan-sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; border-bottom: 1pt solid var(--p-gold); padding-bottom: 1.6mm; margin-bottom: 2.6mm; }
+  .vt-plan-print .vt-plan-sheet-title { margin: 0; font: 600 14pt/1.2 var(--serif); color: var(--navy); }
+  .vt-plan-print .vt-plan-sheet-date { margin: 0; font-size: 7.6pt; color: var(--p-muted); white-space: nowrap; }
+  .vt-plan-sheet-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2mm; margin: 0 0 3mm; padding: 2.4mm 3mm; border-radius: 2mm; background: var(--navy) !important; color: #fff; break-inside: avoid; }
+  .vt-plan-print .vt-plan-sheet-numbers p { margin: 0; font-size: 7pt; color: #dbe3ec; }
+  .vt-plan-sheet-numbers strong { display: block; font: 600 15pt/1.1 var(--serif); color: var(--gold) !important; }
+  .vt-plan-sheet-grid { column-count: 2; column-gap: 5mm; }
+  .vt-plan-sheet-box { break-inside: avoid; margin: 0 0 2.6mm; }
+  .vt-plan-print .vt-plan-sheet-box h3 { margin: 0 0 1mm !important; font: 650 9pt/1.2 var(--sans); color: var(--navy); text-transform: uppercase; letter-spacing: .05em; border-bottom: .5pt solid var(--p-rule); padding-bottom: .6mm; }
+  .vt-plan-sheet-box dl { margin: 0; display: grid; gap: .6mm; }
+  .vt-plan-sheet-box dl > div { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 2mm; }
+  .vt-plan-sheet-box dt { color: var(--p-muted); }
+  .vt-plan-sheet-box dd { margin: 0; font-weight: 600; min-height: 3.6mm; border-bottom: .4pt dotted #9a9a9a; overflow-wrap: anywhere; white-space: pre-line; }
+  .vt-plan-sheet-box.is-notes dl > div { grid-template-columns: minmax(0, 1fr); }
+  .vt-plan-sheet-box.is-notes dd { min-height: 14mm; }
+  .vt-plan-print table { margin: 0 !important; font-size: 7.8pt !important; }
+  .vt-plan-print th, .vt-plan-print td { padding: .8mm 1.2mm !important; text-align: left !important; white-space: normal !important; font-weight: 400 !important; color: #000 !important; background: none !important; }
+  .vt-plan-print thead th { font-size: 6.8pt !important; color: var(--p-muted) !important; text-transform: uppercase; letter-spacing: .04em; }
+  .vt-plan-print td { font-weight: 600 !important; height: 4.4mm; border-bottom: .4pt dotted #9a9a9a !important; }
+  .vt-plan-print tr:first-child > * { border-top: 0 !important; }
+  .vt-plan-print .vt-plan-sheet-warn, .vt-plan-print .vt-plan-sheet-note { margin: .8mm 0 0; font-size: 7pt; color: var(--warn); font-weight: 600; }
+  .vt-plan-print .vt-plan-sheet-note { margin-top: 2mm; }
+  .vt-plan-print .vt-plan-sheet-foot { margin: 1mm 0 0; font-size: 6.8pt; color: var(--p-muted); font-style: italic; }
+  .vero-tool-wrap:has(.vt-plan) > .vc-note, .vt-plan-numbers, .vt-plan-keep { display: none !important; }
+}
+/* ==== END tools-b ==== */
+=======
+/* ==========================================================================================================================
+   BEGIN reach (owner, 17 Oct 2026; inc/reach.php, js/voice.js, js/reach.js, js/reminders.js, parts/share.php):
+   speak instead of typing · works without internet · reminders into your own calendar · send it to someone
+   ========================================================================================================================== */
+.vero-voice[hidden], .vero-share__link[hidden], .vero-install[hidden], .vero-install [hidden], .vero-rem[hidden], .vero-voice__note[hidden], .vero-voice__msg[hidden], .vero-offline-bar[hidden] { display: none; }
+/* 1 — the microphone button */
+.vero-voice { display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--line-2); border-radius: 50%;
+  background: #fff; color: var(--navy); cursor: pointer; position: relative; }
+.vero-voice:hover { border-color: var(--gold-ink); color: var(--navy-3); }
+.vero-voice:focus-visible { outline: none; box-shadow: var(--focus); }
+.vero-voice .vero-voice__stop, .vero-voice.is-listening .vero-voice__mic { display: none; }
+.vero-voice.is-listening .vero-voice__stop { display: block; }
+.vero-voice.is-listening { background: var(--risk); border-color: var(--risk); color: #fff; }
+.vero-voice.is-listening::after { content: ""; position: absolute; inset: -5px; border: 2px solid var(--risk); border-radius: inherit; opacity: .5; }
+:is(input, textarea).is-listening { border-color: var(--risk); }
+.vero-voice__msg { margin: var(--space-2) 0 0; font-size: .95rem; color: var(--ink-2); }
+.vero-voice__note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 0; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-2); border-left: 4px solid var(--gold); border-radius: var(--r-sm); background: var(--paper); text-align: left; }
+.vero-voice__note p { flex: 1 1 100%; margin: 0; font-size: .95rem; color: var(--ink); }
+.vero-voice__note button { min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); font: inherit; font-weight: 600; cursor: pointer; }
+.vero-voice__ok { border: 0; background: var(--navy); color: var(--on-navy); }
+.vero-voice__ok:hover { background: var(--navy-3); }
+.vero-voice__no { border: 1.5px solid var(--line-2); background: transparent; color: var(--navy); }
+.vero-voice__note button:focus-visible { outline: none; box-shadow: var(--focus); }
+/* homepage pill: the microphone sits just before the search button (the two travel together) */
+.vero-ask .vero-ask__end { position: absolute; right: calc(var(--gutter) + 7px); top: 7px; display: flex; gap: 6px; align-items: center; }
+.vero-ask .vero-ask__end .vero-ask__go { position: static; }
+.vero-ask .vero-ask__end .vero-voice { width: 50px; height: 50px; }
+.vero-ask .vero-ask__form.has-voice .vero-ask__input { padding-right: 230px; }
+@media (max-width: 600px) {
+  .vero-ask .vero-ask__end { position: static; margin-top: 10px; }
+  .vero-ask .vero-ask__end .vero-ask__go { flex: 1 1 auto; width: auto; margin-top: 0; }
+  .vero-ask .vero-ask__end .vero-voice { width: 52px; height: 52px; }
+  .vero-ask .vero-ask__form.has-voice .vero-ask__input { padding-right: 20px; }
+}
+/* the Search page box and the assistant's question field */
+.vc-search-row .vero-voice { align-self: center; }
+.vero-assist__row .vero-voice { width: 46px; height: 46px; border-radius: 14px; }
+.vero-assist .vero-voice__msg, .vero-assist .vero-voice__note p { font-size: 13px; }
+.vero-assist .vero-voice__note { padding: 10px 12px; }
+.vero-assist .vero-voice__note button { min-height: 40px; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .vero-voice.is-listening::after { animation: vero-voice-pulse 1.4s var(--ease) infinite; }
+}
+@keyframes vero-voice-pulse { 0% { transform: scale(.9); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+
+/* 4 — send it to someone: at the end of the content, and a small row under the title on phones */
+.vero-share { display: block; margin-block: var(--space-7) var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+h2.vero-share__label { margin: 0 0 var(--space-3); font: 600 1.3rem/1.25 var(--serif); color: var(--navy); }
+.vero-share__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 var(--space-4); }
+.vero-share .vero-share__link, .vero-share-top .vero-share__link { gap: 8px; font: inherit; font-size: 1rem; font-weight: 600; color: var(--navy); cursor: pointer; }
+.vero-share__link svg { flex: none; }
+.vero-share__link.is-whatsapp svg { color: #128c3e; }
+.vero-share__link.is-viber svg { color: #6f3faa; }
+.vero-share__link:focus-visible { outline: none; box-shadow: var(--focus); }
+.vero-share__link.is-done { border-color: var(--ok); background: var(--ok-soft); }
+.vero-share__family { margin: 0 0 var(--space-4); padding: var(--space-4) var(--space-4) 2px; border-radius: var(--r-md); background: var(--gold-soft); }
+.vero-share__familytitle { margin: 0 0 var(--space-3); color: var(--ink-2); }
+.vero-share__familytitle strong { display: block; font: 600 1.12rem/1.3 var(--serif); color: var(--navy); }
+.vero-share__family .vero-share__link { background: #fff; }
+.vero-share .vero-share__note { margin: 0; }
+.vero-share-top { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--space-3) 0 0; }
+.vero-share-top .vero-share__link { min-height: 44px; padding: 0 14px; font-size: .95rem; }
+@media (min-width: 700px) { .vero-share-top { display: none; } }
+
+/* 2 — offline line and the «put AVRASTRO on your phone» hint (the «Τι κάνω αν…» hub) */
+.vero-offline-bar { position: sticky; top: 0; z-index: 200; margin: 0; padding: 8px var(--gutter); background: var(--navy); color: var(--on-navy); text-align: center; font-size: .95rem; font-weight: 600; }
+.vero-install { position: relative; display: flex; gap: var(--space-4); align-items: flex-start; max-width: var(--content); margin: var(--space-6) auto;
+  padding: var(--space-4) 56px var(--space-4) var(--space-4); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--r-md); background: var(--paper); }
+.entry > .vero-install { width: calc(100% - 2 * var(--gutter)); }
+.vero-install__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: var(--gold); }
+.vero-install__body > p { margin: 0 0 var(--space-2); }
+.vero-install__title { font: 600 1.15rem/1.3 var(--serif); color: var(--navy); }
+.vero-install__text, .vero-install__ios { color: var(--ink-2); font-size: .98rem; }
+.vero-install__ios { font-weight: 600; color: var(--ink); }
+.vero-install__body > .vero-install__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--space-3); }
+.vero-install__actions button { min-height: 44px; padding: 0 20px; border-radius: var(--r-pill); font: inherit; font-weight: 600; cursor: pointer; }
+.vero-install__go { border: 0; background: var(--navy); color: var(--on-navy); }
+.vero-install__go:hover { background: var(--navy-3); }
+.vero-install__no { border: 1.5px solid var(--line-2); background: transparent; color: var(--navy); }
+.vero-install__x { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.vero-install__x:hover { color: var(--navy); background: var(--sand); }
+.vero-install button:focus-visible { outline: none; box-shadow: var(--focus); }
+@media (max-width: 480px) { .vero-install__icon { display: none; } }
+
+/* 3 — reminders: the form (tools/reminders) and the «put it in your calendar» line on renewal-related pages */
+.vero-rem { display: grid; gap: var(--space-5); padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; box-shadow: var(--shadow-1); }
+.vero-rem p { margin: 0; }
+.vero-rem fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.vero-rem legend { padding: 0; margin: 0 0 var(--space-3); font: 600 1.22rem/1.3 var(--serif); color: var(--navy); }
+.vero-rem__types { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.vero-rem__type { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; border: 1.5px solid var(--line-2); border-radius: var(--r-md);
+  background: var(--paper); color: var(--navy); font-weight: 600; line-height: 1.3; cursor: pointer; }
+.vero-rem__type input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--navy); }
+.vero-rem__type:hover { border-color: var(--gold-ink); }
+.vero-rem__type.is-on, .vero-rem__type:has(input:checked) { border-color: var(--navy); background: var(--gold-soft); }
+.vero-rem__type:focus-within { box-shadow: var(--focus); }
+.vero-rem__when { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+.vero-rem__when > legend { grid-column: 1 / -1; }
+.vero-rem__field { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+.vero-rem__field.is-half { grid-column: auto; }
+.vero-rem__field label { font-weight: 600; color: var(--navy); }
+.vero-rem__field :is(input, select) { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid var(--line-2); border-radius: var(--r-sm); background: #fff; color: var(--ink); font: inherit; font-size: 1.05rem; }
+.vero-rem__field :is(input, select):focus { outline: none; border-color: var(--navy); box-shadow: var(--focus); }
+.vero-rem__field [aria-invalid="true"] { border-color: var(--risk); }
+.vero-rem__hint { font-size: .92rem; color: var(--muted); }
+.vero-rem__btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border: 0; border-radius: var(--r-pill);
+  background: var(--navy); color: var(--on-navy); font: inherit; font-weight: 650; font-size: 1.05rem; cursor: pointer; }
+.vero-rem__btn:hover { background: var(--navy-3); }
+.vero-rem__btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.vero-rem__status { font-weight: 600; color: var(--ok); }
+.vero-rem__status:empty { display: none; }
+.vero-rem__private { font-size: .92rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .vero-rem__field.is-half { grid-column: 1 / -1; }
+  .vero-rem__btn { width: 100%; }
+}
+p.vero-calendar-link { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border: 1.5px dashed var(--line-2); border-radius: var(--r-md); background: var(--paper); color: var(--ink-2); font-size: .97rem; }
+p.vero-calendar-link a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: var(--r-pill); background: var(--navy); color: var(--on-navy); font-weight: 650; font-size: 1rem; text-decoration: none; }
+p.vero-calendar-link a::before { content: ""; flex: none; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat; }
+p.vero-calendar-link a:hover { background: var(--navy-3); color: #fff; }
+p.vero-calendar-link a:focus-visible { outline: none; box-shadow: var(--focus); }
+
+/* high contrast (the «Αα» panel) */
+html[data-vero-contrast="on"] :is(.vero-voice, .vero-share__link, .vero-rem__type, .vero-rem__field input, .vero-rem__field select, .vero-install, .vero-voice__note, p.vero-calendar-link) { border-color: #000; }
+html[data-vero-contrast="on"] :is(.vero-share__family, .vero-rem__type.is-on) { background: #fff; outline: 2px solid #000; }
+html[data-vero-contrast="on"] :is(.vero-rem__hint, .vero-rem__private, .vero-share__note, .vero-install__text) { color: #000; }
+
+@media print {
+  .vero-share, .vero-share-top, .vero-install, .vero-voice, .vero-voice__note, .vero-voice__msg, .vero-offline-bar, .vero-rem-wrap, p.vero-calendar-link { display: none !important; }
+}
+/* END reach */
