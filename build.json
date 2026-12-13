@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T13:37:02.972Z",
+ "built": "2026-12-13T13:34:34.784Z",
  "base": "https://pro.avrastro.com",
  "main": "https://avrastro.com",
  "level": "footer",
@@ -70,6 +70,8 @@
   "crm-l19-ask-avrastro.el",
   "crm-l19-ask-avrastro.en",
   "crm-l19-ask-avrastro.ru",
+  "crm-l20-studio.el",
+  "crm-l20-studio.en",
   "pro-intro.el",
   "pro-intro.en",
   "pro-intro.ru",

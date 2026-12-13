@@ -42,9 +42,11 @@
     Array.prototype.forEach.call(banners, function (b) {
       b.classList.toggle('is-full', full);
       var count = b.querySelector('[data-vc-founding-count]');
-      if (count) count.textContent = full ? (b.getAttribute('data-full') || '') : (b.getAttribute('data-left') || '').replace('%1$d', String(remaining)).replace('%2$d', String(total));
+      // numbers only once 10 places are really taken (owner 10 Dec 2026; the same rule as the website's connect.ts)
+      var shows = full || total - remaining >= 10;
+      if (count && shows) count.textContent = full ? (b.getAttribute('data-full') || '') : (b.getAttribute('data-left') || '').replace('%1$d', String(remaining)).replace('%2$d', String(total));
       var bar = b.querySelector('[data-vc-founding-bar]');
-      if (bar) { bar.hidden = full; if (bar.firstElementChild) bar.firstElementChild.style.width = Math.round(((total - remaining) / total) * 100) + '%'; }
+      if (bar) { bar.hidden = full || !shows; if (bar.firstElementChild) bar.firstElementChild.style.width = Math.round(((total - remaining) / total) * 100) + '%'; }
       var box = b.closest('[data-vc-pricing]');
       if (box) box.dispatchEvent(new Event('vc-founding'));
     });

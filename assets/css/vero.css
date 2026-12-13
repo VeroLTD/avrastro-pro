@@ -442,7 +442,10 @@ main:focus { outline: none; }
 .link-list a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border-radius: var(--r-pill); background: var(--paper); border: 1px solid var(--line); text-decoration: none; }
 
 /* ---------- advisor strip & footer ---------- */
-.advisor-strip { background: var(--navy-2); color: var(--on-navy); }
+.advisor-strip { position: relative; background: var(--navy); color: var(--on-navy); }
+/* 12 Dec 2026 (owner): the advisor's band in the same navy as the footer under it, set apart by two gold hairlines like the logo's */
+.advisor-strip::before, .advisor-strip::after { content: ""; position: absolute; z-index: 2; inset-inline: 0; height: 3px; pointer-events: none; background: linear-gradient(90deg, rgba(201, 154, 62, .35), #c99a3e 10%, #e6c27a 50%, #c99a3e 90%, rgba(201, 154, 62, .35)); box-shadow: 0 0 14px rgba(217, 173, 90, .35); }
+.advisor-strip::before { top: 0; } .advisor-strip::after { bottom: 0; }
 .advisor-strip__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-7); align-items: center; }
 @media (min-width: 900px) { .advisor-strip__inner { grid-template-columns: 168px minmax(0, 1fr) auto; gap: var(--space-7); } }
 .advisor-strip__photo { width: 168px; height: 200px; object-fit: cover; object-position: center 20%; border-radius: var(--arch); }
@@ -2179,3 +2182,12 @@ html[data-vero-contrast="on"] :is(.vero-rem__hint, .vero-rem__private, .vero-sha
   .vero-share, .vero-share-top, .vero-install, .vero-voice, .vero-voice__note, .vero-voice__msg, .vero-offline-bar, .vero-rem-wrap, p.vero-calendar-link { display: none !important; }
 }
 /* END reach */
+
+/* 11 Dec 2026 (owner pick «Πύλη πελάτη» b): what an advisor publishes carries their colour and logo */
+.vc-portal-branded { border-inline-start: 4px solid var(--vc-advisor, var(--line)); }
+.vc-portal-branded summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vc-portal-logo { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; background: #fff; border: 1px solid var(--line); flex: none; }
+.vc-portal-head { flex: 1 1 220px; min-width: 0; }
+.vc-portal-from { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--vc-advisor, #0e2238); color: var(--vc-advisor-ink, #fff); font-weight: 600; }
+.vc-portal-from .vc-portal-logo { border-color: transparent; }
+@media print { .vc-portal-from { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
