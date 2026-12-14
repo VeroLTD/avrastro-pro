@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14T08:41:47.353Z",
+ "built": "2026-12-14T12:53:59.143Z",
  "base": "https://pro.avrastro.com",
  "main": "https://avrastro.com",
  "level": "footer",
@@ -93,6 +93,8 @@
   "crm-client",
   "crm-radar",
   "crm-report",
+  "crm-tax",
+  "crm-tax-phone",
   "crm-templates",
   "crm-today"
  ]

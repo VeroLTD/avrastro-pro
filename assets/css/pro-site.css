@@ -12,3 +12,12 @@
 .page-404 { padding-block: var(--space-8); }
 .page-404 ul { display: flex; flex-wrap: wrap; gap: var(--space-3); list-style: none; padding: 0; margin: var(--space-5) 0 0; }
 .vero-section > .pro-handoff { width: calc(100% - 2 * var(--gutter)); max-width: 860px; margin-left: max(var(--gutter), calc((100% - var(--wrap)) / 2)); margin-right: auto; padding: var(--space-5); }
+/* 14 Dec 2026: the hero of the home and CRM pages plays a silent loop of the CRM behind the text */
+.vero-hero.pro-hero-video { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, 1fr); min-height: clamp(520px, 72vh, 760px); align-content: center; }
+.pro-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; z-index: -2; }
+.vero-hero.pro-hero-video::before, .vero-hero.pro-hero-video::after { display: none; }
+.pro-hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(6,27,45,.96) 0%, rgba(6,27,45,.9) 38%, rgba(6,27,45,.55) 70%, rgba(6,27,45,.35) 100%); }
+.vero-hero.pro-hero-video .vero-hero__text { max-width: 640px; }
+@media (max-width: 760px) { .pro-hero-shade { background: linear-gradient(180deg, rgba(6,27,45,.82), rgba(6,27,45,.95)); } .pro-hero-bg { object-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .pro-hero-bg { display: none; } .vero-hero.pro-hero-video { background: #061b2d url(/assets/video/hero-crm.jpg) 70% 30% / cover no-repeat; } }
+@media (min-width: 960px) { .vero-hero.pro-hero-video { grid-template-columns: minmax(0, 1fr); } }
